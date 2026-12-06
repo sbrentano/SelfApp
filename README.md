@@ -1,0 +1,70 @@
+# Daily Progress
+
+A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**. Each day you check off the habits you've set, and the home screen shows a month calendar shaded by how much of your list you finished.
+
+<!-- Add a screenshot or GIF here once it's running, e.g. ![Home screen](docs/home.png) -->
+
+## Features
+
+- **Month calendar home screen.** Each day is colored by how it went: red if nothing got done, yellow if some goals were done, green if all of them were. Days with nothing scheduled show as gray rest days. You can go back through earlier months.
+- **Daily welcome screen.** The first time you open the app each day, it greets you, shows what's already scheduled, and lets you add extra goals for that day only.
+- **Scheduled goals.** Goals repeat on the days you pick, like the gym every day except Sunday. Each goal gets an emoji, and you can reorder or remove them.
+- **Daily checklist.** Today's goals sit under the calendar. Tap any past day to fill it in or fix it.
+- **Stats.** Your current streak (rest days don't break it), perfect days this month, and today's progress.
+- **Works offline.** Data is saved on the device with AsyncStorage, so there's no account or server.
+
+## Tech stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | React Native with Expo |
+| Language | TypeScript |
+| Storage | `@react-native-async-storage/async-storage` |
+| Layout | `react-native-safe-area-context` |
+
+## Project structure
+
+```
+App.tsx                     Home screen: stats, calendar, today's checklist, daily welcome logic
+src/
+  types.ts                  Habit and Entries types
+  dates.ts                  Date keys and month-grid helpers
+  progress.ts               Goals per day, completion %, streaks, perfect-day counts
+  storage.ts                Loading and saving with AsyncStorage, default goals
+  theme.ts                  Colors and the progress color scale
+  components/
+    Calendar.tsx            Month grid shaded by completion
+    Checklist.tsx           Checkable habit list
+    DayModal.tsx            Edit the checklist for any past day
+    HabitsModal.tsx         Add, remove, reorder and schedule recurring goals
+    WelcomeModal.tsx        Once-a-day welcome screen for planning today
+    DayPicker.tsx           S M T W T F S schedule toggles
+    EmojiPicker.tsx         Emoji chooser for goals
+```
+
+Each day's data is stored as a map from date to the habits completed that day:
+
+```json
+{ "2026-12-02": ["gym", "homework"] }
+```
+
+## Running it
+
+You need [Node.js](https://nodejs.org) (LTS) and the **Expo Go** app on your phone.
+
+```bash
+npm install
+npx expo start
+```
+
+Scan the QR code with Expo Go on Android, or with the Camera app on iPhone. Your phone and computer need to be on the same Wi-Fi. If they aren't, run `npx expo start --tunnel`.
+
+## Roadmap
+
+- [ ] Daily reminder notifications (`expo-notifications`)
+- [ ] Screenshot or GIF in this README
+- [ ] Log amounts, like minutes of homework, instead of just checking a box
+- [ ] Per-habit stats and charts
+- [ ] Dark mode
+- [ ] Export and back up data
+- [ ] Unit tests for `progress.ts` and `dates.ts` with Jest
