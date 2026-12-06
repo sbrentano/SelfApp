@@ -1,4 +1,4 @@
-# Daily Progress
+# SelfApp
 
 A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**. Each day you check off the habits you've set, and the home screen shows a month calendar shaded by how much of your list you finished.
 

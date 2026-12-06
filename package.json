@@ -1,5 +1,5 @@
 {
-  "name": "daily-progress",
+  "name": "selfapp",
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {

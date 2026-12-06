@@ -167,7 +167,7 @@ function HomeScreen() {
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.topBar}>
-          <Text style={styles.appTitle}>Daily Progress</Text>
+          <Text style={styles.appTitle}>SelfApp</Text>
           <Pressable onPress={() => setEditingHabits(true)} hitSlop={12}>
             <Text style={styles.link}>Schedule</Text>
           </Pressable>

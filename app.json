@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "daily-progress",
-    "slug": "daily-progress",
+    "name": "SelfApp",
+    "slug": "selfapp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
