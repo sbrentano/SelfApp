@@ -3,13 +3,15 @@
 A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**. Each day you check off the habits you've set, and the home screen shows a month calendar shaded by how much of your list you finished.
 
 <p align="center">
-  <img src="docs/home.png" alt="SelfApp home screen: stats, month calendar and today's checklist" width="300">
+  <img src="docs/welcome.png" alt="SelfApp welcome screen: greeting, add a goal, today's goals list" width="280">
+  &nbsp;&nbsp;
+  <img src="docs/home.png" alt="SelfApp home screen: stats, month calendar and today's checklist" width="280">
 </p>
 
 ## Features
 
 - **Month calendar home screen.** Each day is colored by how it went: red if nothing got done, yellow if some goals were done, green if all of them were. Days with nothing scheduled show as gray rest days. You can go back through earlier months.
-- **Daily welcome screen.** The first time you open the app each day, it greets you, shows what's already scheduled, and lets you add extra goals for that day only.
+- **Daily welcome screen.** The first time you open the app each day, a separate screen says good morning or good afternoon and asks what your goals are today. Add one-off goals, or tap Skip, and you land on the calendar screen. “+ Add goal” brings it back later.
 - **Scheduled goals.** Goals repeat on the days you pick, like the gym every day except Sunday. Each goal gets an emoji, and you can reorder or remove them.
 - **Daily checklist.** Today's goals sit under the calendar. Tap any past day to fill it in or fix it.
 - **History stays put.** Adding, removing or rescheduling a goal only affects today onward. Past days keep the goals they had, so the calendar and your streak don't change after the fact.
@@ -28,20 +30,20 @@ A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**.
 ## Project structure
 
 ```
-App.tsx                     Home screen: stats, calendar, today's checklist, daily welcome logic
+App.tsx                     Switches between the welcome screen and the home screen (stats, calendar, today's checklist)
 src/
   types.ts                  Habit and Entries types
   dates.ts                  Date keys and month-grid helpers
   progress.ts               Goals per day, completion %, streaks, perfect-day counts
   habits.ts                 Start dates, removals and schedule history for recurring goals
   storage.ts                Loading and saving with AsyncStorage, default goals
-  theme.ts                  Colors and the progress color scale
+  theme.ts                  Dark theme colors and the progress color scale
   components/
     Calendar.tsx            Month grid shaded by completion
     Checklist.tsx           Checkable habit list
     DayModal.tsx            Edit the checklist for any past day
     HabitsModal.tsx         Add, remove, reorder and schedule recurring goals
-    WelcomeModal.tsx        Once-a-day welcome screen for planning today
+    WelcomeScreen.tsx       Once-a-day start screen: greeting, today's goals, Skip or Done
     DayPicker.tsx           S M T W T F S schedule toggles
     EmojiPicker.tsx         Emoji chooser for goals
 ```
@@ -78,6 +80,6 @@ npm test
 - [ ] GIF of checking off a day
 - [ ] Log amounts, like minutes of homework, instead of just checking a box
 - [ ] Per-habit stats and charts
-- [ ] Dark mode
+- [x] Dark mode
 - [ ] Export and back up data
 - [x] Unit tests for `progress.ts`, `habits.ts` and `dates.ts` with Jest

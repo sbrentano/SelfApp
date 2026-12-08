@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   AppState,
@@ -15,7 +15,7 @@ import Calendar from './src/components/Calendar';
 import Checklist from './src/components/Checklist';
 import DayModal from './src/components/DayModal';
 import HabitsModal from './src/components/HabitsModal';
-import WelcomeModal from './src/components/WelcomeModal';
+import WelcomeScreen from './src/components/WelcomeScreen';
 import { DayGoals, Entries, Goal, Habit } from './src/types';
 import { fromKey, toKey, weekdayOf } from './src/dates';
 import { currentStreak, goalsForDate, perfectDaysInMonth } from './src/progress';
@@ -28,9 +28,6 @@ import {
   saveLastWelcome,
 } from './src/storage';
 import { colors } from './src/theme';
-
-// iOS can't present a modal while another is still animating closed.
-const MODAL_SWAP_DELAY_MS = 450;
 
 export default function App() {
   return (
@@ -54,8 +51,8 @@ function HomeScreen() {
   const [viewMonth, setViewMonth] = useState(today.getMonth());
   const [selectedDay, setSelectedDay] = useState<string | null>(null);
   const [editingHabits, setEditingHabits] = useState(false);
+  // The welcome screen is shown instead of the calendar screen until they tap Skip or Done.
   const [welcomeOpen, setWelcomeOpen] = useState(false);
-  const returnToWelcome = useRef(false);
 
   useEffect(() => {
     loadData().then((data) => {
@@ -130,19 +127,7 @@ function HomeScreen() {
     saveLastWelcome(todayKey);
   };
 
-  const editScheduleFromWelcome = () => {
-    returnToWelcome.current = true;
-    setWelcomeOpen(false);
-    setTimeout(() => setEditingHabits(true), MODAL_SWAP_DELAY_MS);
-  };
-
-  const closeHabits = () => {
-    setEditingHabits(false);
-    if (returnToWelcome.current) {
-      returnToWelcome.current = false;
-      setTimeout(() => setWelcomeOpen(true), MODAL_SWAP_DELAY_MS);
-    }
-  };
+  const closeHabits = () => setEditingHabits(false);
 
   const goToMonth = (delta: number) => {
     const d = new Date(viewYear, viewMonth + delta, 1);
@@ -172,9 +157,23 @@ function HomeScreen() {
     );
   }
 
+  if (welcomeOpen) {
+    return (
+      <>
+        <StatusBar style="light" />
+        <WelcomeScreen
+          scheduled={scheduledToday}
+          todayGoals={dayGoals[todayKey] ?? []}
+          onChangeTodayGoals={updateTodayGoals}
+          onFinish={closeWelcome}
+        />
+      </>
+    );
+  }
+
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.topBar}>
           <Text style={styles.appTitle}>SelfApp</Text>
@@ -227,15 +226,6 @@ function HomeScreen() {
         habits={currentHabits}
         onChange={updateHabits}
         onClose={closeHabits}
-      />
-      <WelcomeModal
-        visible={welcomeOpen}
-        dateKey={todayKey}
-        scheduled={scheduledToday}
-        todayGoals={dayGoals[todayKey] ?? []}
-        onChangeTodayGoals={updateTodayGoals}
-        onEditSchedule={editScheduleFromWelcome}
-        onClose={closeWelcome}
       />
     </SafeAreaView>
   );

@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 14,
   },
-  rowChecked: { borderColor: colors.accent, backgroundColor: '#F0FDF4' },
+  rowChecked: { borderColor: colors.accent, backgroundColor: colors.accentSoft },
   emoji: { fontSize: 22, marginRight: 12 },
   name: { flex: 1, fontSize: 16, color: colors.text },
   nameChecked: { color: colors.muted, textDecorationLine: 'line-through' },
@@ -65,6 +65,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   boxChecked: { backgroundColor: colors.accent, borderColor: colors.accent },
-  check: { color: '#FFFFFF', fontSize: 16, fontWeight: '800' },
+  check: { color: colors.onAccent, fontSize: 16, fontWeight: '800' },
   empty: { color: colors.muted, fontSize: 15, textAlign: 'center', paddingVertical: 12 },
 });

@@ -155,7 +155,7 @@ const styles = StyleSheet.create({
   day: { flex: 1, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   today: { borderWidth: 2, borderColor: colors.text },
   dayText: { fontSize: 15, fontWeight: '600', color: colors.text },
-  futureText: { color: '#C4C8CF', fontWeight: '400' },
+  futureText: { color: colors.faint, fontWeight: '400' },
   legend: {
     flexDirection: 'row',
     flexWrap: 'wrap',

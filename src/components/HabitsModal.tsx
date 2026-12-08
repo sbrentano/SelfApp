@@ -123,6 +123,7 @@ export default function HabitsModal({ visible, habits, onChange, onClose }: Prop
             <Text style={styles.sectionLabel}>Add a scheduled goal</Text>
             <EmojiPicker value={emoji} onChange={setEmoji} />
             <TextInput
+              keyboardAppearance="dark"
               value={name}
               onChangeText={setName}
               placeholder="e.g. Go to the gym"
@@ -198,5 +199,5 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     marginTop: 6,
   },
-  addButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  addButtonText: { color: colors.onAccent, fontSize: 16, fontWeight: '700' },
 });

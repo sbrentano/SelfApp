@@ -56,5 +56,5 @@ const styles = StyleSheet.create({
   },
   chipOn: { backgroundColor: colors.accent, borderColor: colors.accent },
   letter: { fontSize: 13, fontWeight: '700', color: colors.muted },
-  letterOn: { color: '#FFFFFF' },
+  letterOn: { color: colors.onAccent },
 });

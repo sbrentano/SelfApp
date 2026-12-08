@@ -1,12 +1,16 @@
+// Dark theme.
 export const colors = {
-  background: '#F6F7F9',
-  card: '#FFFFFF',
-  text: '#111827',
-  muted: '#6B7280',
-  border: '#E5E7EB',
-  empty: '#EEF0F3',
+  background: '#0B0F14',
+  card: '#151A21',
+  text: '#F3F4F6',
+  muted: '#9CA3AF',
+  border: '#262D36',
+  empty: '#232A33', // rest days and days with nothing logged
+  faint: '#4B5563', // future days on the calendar
   accent: '#16A34A',
-  danger: '#DC2626',
+  accentSoft: '#0F2A1A', // background of a checked goal
+  danger: '#F87171',
+  onAccent: '#FFFFFF', // text on accent-colored buttons
 };
 
 export const statusColors = {
