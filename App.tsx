@@ -19,6 +19,7 @@ import WelcomeModal from './src/components/WelcomeModal';
 import { DayGoals, Entries, Goal, Habit } from './src/types';
 import { fromKey, toKey, weekdayOf } from './src/dates';
 import { currentStreak, goalsForDate, perfectDaysInMonth } from './src/progress';
+import { activeHabits, applyHabitEdit, daysOn } from './src/habits';
 import {
   loadData,
   saveDayGoals,
@@ -97,10 +98,19 @@ function HomeScreen() {
     });
   }, []);
 
-  const updateHabits = useCallback((next: Habit[]) => {
-    setHabits(next);
-    saveHabits(next);
-  }, []);
+  // The goals screen only sees active habits; applyHabitEdit keeps removed
+  // habits and old schedules so past days don't change.
+  const updateHabits = useCallback(
+    (nextActive: Habit[]) => {
+      setHabits((prev) => {
+        const next = applyHabitEdit(prev, nextActive, todayKey);
+        saveHabits(next);
+        return next;
+      });
+    },
+    [todayKey],
+  );
+  const currentHabits = useMemo(() => activeHabits(habits), [habits]);
 
   const updateTodayGoals = useCallback(
     (goals: Goal[]) => {
@@ -146,7 +156,7 @@ function HomeScreen() {
   const todayGoals = goalsFor(todayKey);
   const todayDone = entries[todayKey] ?? [];
   const todayCount = todayGoals.filter((g) => todayDone.includes(g.id)).length;
-  const scheduledToday = habits.filter((h) => h.days.includes(weekdayOf(todayKey)));
+  const scheduledToday = habits.filter((h) => daysOn(h, todayKey).includes(weekdayOf(todayKey)));
 
   const streak = useMemo(() => currentStreak(entries, goalsFor), [entries, goalsFor]);
   const perfectDays = useMemo(
@@ -214,7 +224,7 @@ function HomeScreen() {
       />
       <HabitsModal
         visible={editingHabits}
-        habits={habits}
+        habits={currentHabits}
         onChange={updateHabits}
         onClose={closeHabits}
       />

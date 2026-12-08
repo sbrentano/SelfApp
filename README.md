@@ -10,6 +10,7 @@ A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**.
 - **Daily welcome screen.** The first time you open the app each day, it greets you, shows what's already scheduled, and lets you add extra goals for that day only.
 - **Scheduled goals.** Goals repeat on the days you pick, like the gym every day except Sunday. Each goal gets an emoji, and you can reorder or remove them.
 - **Daily checklist.** Today's goals sit under the calendar. Tap any past day to fill it in or fix it.
+- **History stays put.** Adding, removing or rescheduling a goal only affects today onward. Past days keep the goals they had, so the calendar and your streak don't change after the fact.
 - **Stats.** Your current streak (rest days don't break it), perfect days this month, and today's progress.
 - **Works offline.** Data is saved on the device with AsyncStorage, so there's no account or server.
 
@@ -30,6 +31,7 @@ src/
   types.ts                  Habit and Entries types
   dates.ts                  Date keys and month-grid helpers
   progress.ts               Goals per day, completion %, streaks, perfect-day counts
+  habits.ts                 Start dates, removals and schedule history for recurring goals
   storage.ts                Loading and saving with AsyncStorage, default goals
   theme.ts                  Colors and the progress color scale
   components/
@@ -59,6 +61,14 @@ npx expo start
 
 Scan the QR code with Expo Go on Android, or with the Camera app on iPhone. Your phone and computer need to be on the same Wi-Fi. If they aren't, run `npx expo start --tunnel`.
 
+## Tests
+
+The date and progress logic is covered by Jest tests in `src/__tests__/`.
+
+```bash
+npm test
+```
+
 ## Roadmap
 
 - [ ] Daily reminder notifications (`expo-notifications`)
@@ -67,4 +77,4 @@ Scan the QR code with Expo Go on Android, or with the Camera app on iPhone. Your
 - [ ] Per-habit stats and charts
 - [ ] Dark mode
 - [ ] Export and back up data
-- [ ] Unit tests for `progress.ts` and `dates.ts` with Jest
+- [x] Unit tests for `progress.ts`, `habits.ts` and `dates.ts` with Jest
