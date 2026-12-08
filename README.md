@@ -16,6 +16,7 @@ A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**.
 - **Daily checklist.** Today's goals sit under the calendar. Tap any past day to fill it in or fix it.
 - **History stays put.** Adding, removing or rescheduling a goal only affects today onward. Past days keep the goals they had, so the calendar and your streak don't change after the fact.
 - **Stats.** Your current streak (rest days don't break it), perfect days this month, and today's progress.
+- **Dark mode.** The whole app uses a dark theme, easy on the eyes at night.
 - **Works offline.** Data is saved on the device with AsyncStorage, so there's no account or server.
 
 ## Tech stack
