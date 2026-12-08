@@ -2,7 +2,9 @@
 
 A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**. Each day you check off the habits you've set, and the home screen shows a month calendar shaded by how much of your list you finished.
 
-<!-- Add a screenshot or GIF here once it's running, e.g. ![Home screen](docs/home.png) -->
+<p align="center">
+  <img src="docs/home.png" alt="SelfApp home screen: stats, month calendar and today's checklist" width="300">
+</p>
 
 ## Features
 
@@ -62,7 +64,8 @@ Scan the QR code with Expo Go on Android, or with the Camera app on iPhone. Your
 ## Roadmap
 
 - [ ] Daily reminder notifications (`expo-notifications`)
-- [ ] Screenshot or GIF in this README
+- [x] Screenshot in this README
+- [ ] GIF of checking off a day
 - [ ] Log amounts, like minutes of homework, instead of just checking a box
 - [ ] Per-habit stats and charts
 - [ ] Dark mode
