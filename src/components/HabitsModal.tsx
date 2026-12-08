@@ -15,7 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import DayPicker from './DayPicker';
 import EmojiPicker, { EMOJI_CHOICES } from './EmojiPicker';
 import { Habit } from '../types';
-import { describeDays } from '../dates';
+import { describeDays, toKey } from '../dates';
 import { ALL_DAYS, newId } from '../storage';
 import { colors } from '../theme';
 
@@ -35,7 +35,7 @@ export default function HabitsModal({ visible, habits, onChange, onClose }: Prop
   const addHabit = () => {
     const trimmed = name.trim();
     if (!trimmed) return;
-    onChange([...habits, { id: newId(), name: trimmed, emoji, days }]);
+    onChange([...habits, { id: newId(), name: trimmed, emoji, days, start: toKey(new Date()) }]);
     setName('');
     setDays(ALL_DAYS);
   };
@@ -46,7 +46,7 @@ export default function HabitsModal({ visible, habits, onChange, onClose }: Prop
   const removeHabit = (habit: Habit) => {
     Alert.alert(
       'Remove goal?',
-      `"${habit.name}" will no longer appear on your checklist or count toward your progress.`,
+      `"${habit.name}" will no longer appear on your checklist. Days you already tracked keep it.`,
       [
         { text: 'Cancel', style: 'cancel' },
         {

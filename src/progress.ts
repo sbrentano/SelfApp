@@ -1,10 +1,14 @@
 import { DayGoals, Entries, Goal, GoalsForDate, Habit } from './types';
 import { toKey, weekdayOf } from './dates';
+import { daysOn } from './habits';
 
-/** Scheduled habits for that weekday, plus any one-off goals added for that date. */
+/**
+ * Habits that were scheduled on that date (as they were set up then, so
+ * later edits don't rewrite history), plus any one-off goals for that date.
+ */
 export function goalsForDate(key: string, habits: Habit[], dayGoals: DayGoals): Goal[] {
   const weekday = weekdayOf(key);
-  return [...habits.filter((h) => h.days.includes(weekday)), ...(dayGoals[key] ?? [])];
+  return [...habits.filter((h) => daysOn(h, key).includes(weekday)), ...(dayGoals[key] ?? [])];
 }
 
 /** Fraction (0–1) of a day's goals that were completed. */
