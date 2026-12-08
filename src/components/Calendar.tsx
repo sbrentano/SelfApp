@@ -10,6 +10,8 @@ type Props = {
   month: number;
   goalsFor: GoalsForDate;
   entries: Entries;
+  /** First tracked day; earlier days stay neutral. Null if nothing is tracked yet. */
+  trackingStart: string | null;
   onSelectDay: (key: string) => void;
   onPrev: () => void;
   onNext: () => void;
@@ -21,6 +23,7 @@ export default function Calendar({
   month,
   goalsFor,
   entries,
+  trackingStart,
   onSelectDay,
   onPrev,
   onNext,
@@ -62,11 +65,12 @@ export default function Calendar({
           const isFuture = key > todayKey;
           const isToday = key === todayKey;
           const goals = goalsFor(key);
-          const isRestDay = goals.length === 0;
+          const notTracked = !trackingStart || key < trackingStart;
           const fraction = completion(entries[key], goals);
-          // Stays neutral when there's nothing to judge yet: future days, rest days,
-          // and today until something is checked off.
-          const neutral = isFuture || isRestDay || (isToday && fraction === 0);
+          // Stays neutral when there's nothing to judge yet: future days, days
+          // before tracking started, and today until something is checked off.
+          // Any other day with nothing done is red, even if nothing was scheduled.
+          const neutral = isFuture || notTracked || (isToday && fraction === 0);
 
           return (
             <View key={key} style={styles.cell}>
@@ -74,7 +78,7 @@ export default function Calendar({
                 disabled={isFuture}
                 onPress={() => onSelectDay(key)}
                 accessibilityLabel={`${MONTHS[month]} ${date.getDate()}, ${
-                  isRestDay ? 'nothing scheduled' : `${Math.round(fraction * 100)}% done`
+                  notTracked ? 'not tracked' : `${Math.round(fraction * 100)}% done`
                 }`}
                 style={({ pressed }) => [
                   styles.day,
@@ -108,7 +112,6 @@ export default function Calendar({
         <LegendItem color={progressColor(0)} label="None" />
         <LegendItem color={progressColor(0.5)} label="Some" />
         <LegendItem color={progressColor(1)} label="All done" />
-        <LegendItem color={colors.empty} label="Rest day" />
       </View>
     </View>
   );

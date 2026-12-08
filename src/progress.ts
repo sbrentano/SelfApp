@@ -18,6 +18,19 @@ export function completion(done: string[] | undefined, goals: Goal[]): number {
   return count / goals.length;
 }
 
+/**
+ * First day the app tracked anything: the earliest habit start, one-off goal
+ * or check-off. Days before it aren't judged. Null if nothing exists yet.
+ */
+export function trackingStart(habits: Habit[], entries: Entries, dayGoals: DayGoals): string | null {
+  const keys = [
+    ...habits.map((h) => h.start),
+    ...Object.keys(entries),
+    ...Object.keys(dayGoals),
+  ].filter(Boolean);
+  return keys.length ? keys.sort()[0] : null;
+}
+
 export function isPerfect(entries: Entries, goalsFor: GoalsForDate, key: string): boolean {
   const goals = goalsFor(key);
   return goals.length > 0 && completion(entries[key], goals) === 1;
@@ -26,22 +39,17 @@ export function isPerfect(entries: Entries, goalsFor: GoalsForDate, key: string)
 /**
  * Consecutive days with every goal done, ending today.
  * - If today isn't finished yet, counting starts from yesterday.
- * - Days with nothing scheduled (rest days) are skipped: they don't add to
- *   the streak, but they don't break it either.
+ * - A day with nothing scheduled counts as a missed day and ends the streak.
  */
 export function currentStreak(entries: Entries, goalsFor: GoalsForDate): number {
   const day = new Date();
   if (!isPerfect(entries, goalsFor, toKey(day))) day.setDate(day.getDate() - 1);
 
   let streak = 0;
-  // Capped at ~10 years so a schedule with no goals at all can't loop forever.
-  for (let i = 0; i < 3650; i++) {
-    const key = toKey(day);
-    const goals = goalsFor(key);
-    if (goals.length > 0) {
-      if (completion(entries[key], goals) < 1) break;
-      streak++;
-    }
+  // Ends at the first imperfect day at the latest when it reaches days before
+  // any goal existed, which have no goals.
+  while (isPerfect(entries, goalsFor, toKey(day))) {
+    streak++;
     day.setDate(day.getDate() - 1);
   }
   return streak;

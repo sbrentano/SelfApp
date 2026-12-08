@@ -1,5 +1,11 @@
 import { applyHabitEdit } from '../habits';
-import { completion, currentStreak, goalsForDate, perfectDaysInMonth } from '../progress';
+import {
+  completion,
+  currentStreak,
+  goalsForDate,
+  perfectDaysInMonth,
+  trackingStart,
+} from '../progress';
 import { DayGoals, Entries, Habit } from '../types';
 
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
@@ -90,12 +96,29 @@ describe('currentStreak', () => {
     expect(currentStreak(missed, goalsFor([gym]))).toBe(2);
   });
 
-  it('skips rest days without breaking', () => {
+  it('breaks on a day with nothing scheduled', () => {
     const weekdayGym: Habit = { ...gym, days: [1, 2, 3, 4, 5] }; // Dec 5–6 are the weekend
     const weekdayEntries = { ...entries };
     delete weekdayEntries['2026-12-05'];
     delete weekdayEntries['2026-12-06'];
-    expect(currentStreak(weekdayEntries, goalsFor([weekdayGym]))).toBe(5);
+    // Only Monday Dec 7 counts: Sunday Dec 6 had nothing scheduled.
+    expect(currentStreak(weekdayEntries, goalsFor([weekdayGym]))).toBe(1);
+  });
+
+  it('stops at the day tracking started', () => {
+    expect(currentStreak(entries, goalsFor([gym]))).toBe(7); // Dec 1–7, nothing before
+  });
+});
+
+describe('trackingStart', () => {
+  it('is the earliest habit start, check-off or one-off goal', () => {
+    const early: DayGoals = { '2026-11-20': [{ id: 'x', name: 'Call mom', emoji: '📞' }] };
+    expect(trackingStart([gym], entries, {})).toBe('2026-12-01');
+    expect(trackingStart([gym], entries, early)).toBe('2026-11-20');
+  });
+
+  it('is null when nothing is tracked yet', () => {
+    expect(trackingStart([], {}, {})).toBeNull();
   });
 });
 

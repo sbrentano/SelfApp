@@ -33,7 +33,7 @@ export default function DayModal({ dateKey, goalsFor, entries, onToggle, onClose
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{dateKey ? formatLong(dateKey) : ''}</Text>
             <Text style={styles.subtitle}>
-              {goals.length ? `${pct}% complete` : 'Rest day: nothing scheduled'}
+              {goals.length ? `${pct}% complete` : 'Nothing scheduled'}
             </Text>
           </View>
           <Pressable onPress={onClose} hitSlop={12}>

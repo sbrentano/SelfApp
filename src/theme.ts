@@ -5,7 +5,7 @@ export const colors = {
   text: '#F3F4F6',
   muted: '#9CA3AF',
   border: '#262D36',
-  empty: '#232A33', // rest days and days with nothing logged
+  empty: '#232A33', // days before tracking started, and today before anything is checked
   faint: '#4B5563', // future days on the calendar
   accent: '#16A34A',
   accentSoft: '#0F2A1A', // background of a checked goal

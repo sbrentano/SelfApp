@@ -10,12 +10,12 @@ A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**.
 
 ## Features
 
-- **Month calendar home screen.** Each day is colored by how it went: red if nothing got done, yellow if some goals were done, green if all of them were. Days with nothing scheduled show as gray rest days. You can go back through earlier months.
+- **Month calendar home screen.** Each day is colored by how it went: red if nothing got done, yellow if some goals were done, green if all of them were. A day with nothing done is red, even if nothing was scheduled; days before you started using the app stay gray. You can go back through earlier months.
 - **Daily welcome screen.** The first time you open the app each day, a separate screen says good morning or good afternoon and asks what your goals are today. Add one-off goals, or tap Skip, and you land on the calendar screen. “+ Add goal” brings it back later.
 - **Scheduled goals.** Goals repeat on the days you pick, like the gym every day except Sunday. Each goal gets an emoji, and you can reorder or remove them.
 - **Daily checklist.** Today's goals sit under the calendar. Tap any past day to fill it in or fix it.
 - **History stays put.** Adding, removing or rescheduling a goal only affects today onward. Past days keep the goals they had, so the calendar and your streak don't change after the fact.
-- **Stats.** Your current streak (rest days don't break it), perfect days this month, and today's progress.
+- **Stats.** Your current streak, perfect days this month, and today's progress.
 - **Dark mode.** The whole app uses a dark theme, easy on the eyes at night.
 - **Works offline.** Data is saved on the device with AsyncStorage, so there's no account or server.
 

@@ -18,7 +18,7 @@ import HabitsModal from './src/components/HabitsModal';
 import WelcomeScreen from './src/components/WelcomeScreen';
 import { DayGoals, Entries, Goal, Habit } from './src/types';
 import { fromKey, toKey, weekdayOf } from './src/dates';
-import { currentStreak, goalsForDate, perfectDaysInMonth } from './src/progress';
+import { currentStreak, goalsForDate, perfectDaysInMonth, trackingStart } from './src/progress';
 import { activeHabits, applyHabitEdit, daysOn } from './src/habits';
 import {
   loadData,
@@ -143,6 +143,10 @@ function HomeScreen() {
   const todayCount = todayGoals.filter((g) => todayDone.includes(g.id)).length;
   const scheduledToday = habits.filter((h) => daysOn(h, todayKey).includes(weekdayOf(todayKey)));
 
+  const firstTracked = useMemo(
+    () => trackingStart(habits, entries, dayGoals),
+    [habits, entries, dayGoals],
+  );
   const streak = useMemo(() => currentStreak(entries, goalsFor), [entries, goalsFor]);
   const perfectDays = useMemo(
     () => perfectDaysInMonth(entries, goalsFor, viewYear, viewMonth),
@@ -193,6 +197,7 @@ function HomeScreen() {
           month={viewMonth}
           goalsFor={goalsFor}
           entries={entries}
+          trackingStart={firstTracked}
           onSelectDay={setSelectedDay}
           onPrev={() => goToMonth(-1)}
           onNext={() => goToMonth(1)}
