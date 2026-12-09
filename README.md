@@ -1,5 +1,7 @@
 # SelfApp
 
+[![Tests](https://github.com/sbrentano/SelfApp/actions/workflows/tests.yml/badge.svg)](https://github.com/sbrentano/SelfApp/actions/workflows/tests.yml)
+
 A mobile habit tracker built with **React Native**, **Expo** and **TypeScript**. Each day you check off the habits you've set, and the home screen shows a month calendar shaded by how much of your list you finished.
 
 <p align="center">
@@ -68,7 +70,7 @@ Scan the QR code with Expo Go on Android, or with the Camera app on iPhone. Your
 
 ## Tests
 
-The date and progress logic is covered by Jest tests in `src/__tests__/`.
+The date and progress logic is covered by 39 Jest tests in `src/__tests__/`. GitHub Actions runs them, plus typecheck and lint, on every push and pull request.
 
 ```bash
 npm test
